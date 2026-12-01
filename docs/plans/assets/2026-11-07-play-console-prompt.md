@@ -4,7 +4,10 @@ FIRST read, in full, and follow: /Users/tejas/Desktop/projects/tejas-skills/skil
 
 ## Browser and account
 - Use the Chromium window that is already open on Google Play Console (URL contains /console/u/1/developers/6372180167942437023/). That is the "GlycoCare" organization account, id 6372180167942437023. If no such window is open, open the GCP profile with: open -na /Applications/Chromium.app --args --user-data-dir=$HOME/.gcp-chromium-profile and go to https://play.google.com/console/u/1/developers/6372180167942437023/app-list
-- Keep ONE Chromium tab. This Mac has 8 GB RAM.
+- Other Chromium tabs are open and belong to other work: an App Store Connect tab (scout, app 6819138888) and possibly a Play Console "Users and permissions" tab. Do NOT switch to, close, reload or touch them. Work only in a Play Console tab for this task; if there is none, open ONE new tab for Play Console. Do not open more than that.
+- If Codex reports cgWindowNotFound, the Chromium window is minimized or on another Space: find and raise it yourself.
+- The user is away. Any sign-in prompt, 2-step code, password or passkey request is a STOP: record it in the report and end. Do not guess.
+- A previous run of this task stopped before saving anything (another agent was using the screen; that is over). Read /Users/Shared/macremote-play/console-report.md first, then start with the duplicate check for macremote / app.tn07.macremote across ALL apps in the list (page through it). Append to that report.
 - The account holds other apps (GlycoCare's and ours). Do not open, change, or touch any other app, any account-level setting, users and permissions, payments, or API access.
 - Upload files only from /Users/Shared (Chromium cannot open ~/Desktop files). In the file picker use Cmd+Shift+G, paste the full path, Enter.
 
