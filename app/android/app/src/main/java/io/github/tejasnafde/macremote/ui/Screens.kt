@@ -92,6 +92,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -313,6 +315,15 @@ fun DevicesScreen(state: MacRemoteUiState, viewModel: MacRemoteViewModel, paddin
                     Spacer(Modifier.height(10.dp))
                     UpdateAction(state, viewModel)
                 }
+            }
+            // Play expects the privacy policy to be reachable from inside the app.
+            val uriHandler = LocalUriHandler.current
+            Spacer(Modifier.height(10.dp))
+            TextButton(
+                onClick = { uriHandler.openUri(PRIVACY_POLICY_URL) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("Privacy policy", color = MacColors.Off55)
             }
         }
     }
@@ -1062,3 +1073,5 @@ internal fun displayControlLevel(
     selectedDisplay.method == "gamma" -> selectedDisplay.gammaLevel
     else -> selectedDisplay.brightness
 }
+
+private const val PRIVACY_POLICY_URL = "https://tn07.dev/privacy#macremote"
