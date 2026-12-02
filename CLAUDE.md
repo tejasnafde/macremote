@@ -73,9 +73,13 @@ all operational alerts.
 3. Continue the first unchecked task. Update checkboxes and commit as you go —
    plan updates ride along with the code commits they describe.
 4. Machine-specific state that is NOT in git (webhook URL, API token, keystore)
-   lives in `server/.env` and `~/.macremote/` on this Mac, and in GitHub Actions
+   lives in `server/.env` on this Mac, and in GitHub Actions
    secrets (`DISCORD_WEBHOOK_URL`, `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`,
    `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) for CI.
+   The release keystore is ALSO the Google Play upload key, and since 2026-12
+   the Actions secret is its only copy (`~/.macremote/` is gone). Never build a
+   Play AAB locally: take `macremote-play-<tag>.aab` from the release
+   (`.github/workflows/play-aab.yml`, which also runs on demand for a tag).
 
 ## Copy style (user rule, 2026-07-15)
 - No emojis anywhere in product UI (app, widget, release notes shown in-app).
