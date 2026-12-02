@@ -78,6 +78,15 @@ jobs:
             '{username:"macremote", embeds:[{title:$title, description:$desc, color:3447003}]}')" \
             "${{ secrets.DISCORD_WEBHOOK_URL }}"
 
+  play-aab:
+    needs: build-apk
+    uses: ./.github/workflows/play-aab.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets: inherit
+    permissions:
+      contents: write
+
   sign-extension:
     # Produce a permanently-installable Firefox .xpi (Mozilla-signed, unlisted)
     # so the browser bridge no longer needs reloading as a temporary add-on.
