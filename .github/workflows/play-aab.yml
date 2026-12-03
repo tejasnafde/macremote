@@ -41,14 +41,18 @@ jobs:
           set -euo pipefail
           echo "$KS_B64" | base64 -d > /tmp/release.keystore
           export ANDROID_KEYSTORE_PATH=/tmp/release.keystore
-          cd app/android && ./gradlew bundlePlayRelease --no-daemon
+          cd app/android && ./gradlew bundlePlayRelease assemblePlayRelease --no-daemon
           cd "$GITHUB_WORKSPACE"
           OUT="macremote-play-${{ inputs.tag }}.aab"
           cp app/android/app/build/outputs/bundle/playRelease/app-play-release.aab "$OUT"
           # Refuse to publish an unsigned bundle: Play rejects it, and it looks fine until upload.
           keytool -printcert -jarfile "$OUT" | grep -q 'CN=macremote'
+          # The same build as an APK, signed with the upload key, for testing on a
+          # device that has an adb-installed copy (a Play-installed copy has Google's key).
+          cp app/android/app/build/outputs/apk/play/release/app-play-release.apk "macremote-play-${{ inputs.tag }}.apk"
+          keytool -printcert -jarfile "macremote-play-${{ inputs.tag }}.apk" | grep -q 'CN=macremote'
           rm -f /tmp/release.keystore
       - name: Attach to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ inputs.tag }}" "macremote-play-${{ inputs.tag }}.aab" --clobber
+        run: gh release upload "${{ inputs.tag }}" "macremote-play-${{ inputs.tag }}.aab" "macremote-play-${{ inputs.tag }}.apk" --clobber
