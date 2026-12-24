@@ -24,7 +24,7 @@ the last run finished on `.codex-default` (`gpt-6-luna`).
 | Console prompt with every answer, listing text and the Admin's written authorisation | `docs/plans/assets/2026-11-07-play-console-prompt.md` |
 | Last console report | `/Users/Shared/macremote-play/console-report.md` |
 
-The `play` flavor (`5b17b5c`) removes the self-updater and
+The `play` flavor (`cf74131`) removes the self-updater and
 `REQUEST_INSTALL_PACKAGES`. Its merged manifest asks only for INTERNET,
 POST_NOTIFICATIONS, FOREGROUND_SERVICE and FOREGROUND_SERVICE_MEDIA_PLAYBACK.
 Build it with `JAVA_HOME=/Users/Shared/macremote-play/jdk/Contents/Home ./gradlew bundlePlayRelease`
@@ -45,13 +45,13 @@ Build it with `JAVA_HOME=/Users/Shared/macremote-play/jdk/Contents/Home ./gradle
 ## Fixed before submission (all in v0.5.7)
 
 - Media notification republished every 5 s, which kept OxygenOS System UI near
-  50% CPU; now only on change (`3587c91`). A playing session still costs ~25%
+  50% CPU; now only on change (`7517302`). A playing session still costs ~25%
   System UI CPU on OxygenOS, which is the OS live card, not the app.
-- A quick second play/pause was lost in the notification (`3587c91`) and in the
-  app (`e1c97d7`).
-- The token field offered Google Password Manager (`cd091ed`).
+- A quick second play/pause was lost in the notification (`7517302`) and in the
+  app (`228d69b`).
+- The token field offered Google Password Manager (`f98c781`).
 - Gmail showed as browser media because of its notification-sound elements
-  (`29e0a4a`, extension).
+  (`0b527c1`, extension).
 
 ## Resume
 
