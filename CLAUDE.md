@@ -16,8 +16,9 @@ all operational alerts.
 
 **This is a strictly personal project.** Identity rules:
 - GitHub account: `tejasnafde`. Git author: `Tejas Nafde <nafdetejas@gmail.com>` (pinned in `.git/config`).
-- NEVER involve work identities: no `employer`, no `work-account`, no `work emails`
-  anywhere — commits, configs, CI, docs, or cloud resources.
+- NEVER involve work identities (employer, clients, work accounts or work emails)
+  anywhere: commits, configs, CI, docs, or cloud resources. Do not list the
+  banned names here either; this repo is public.
 - No Google Cloud resources at all. If gcloud is ever unavoidable, use
   `--configuration personal`.
 

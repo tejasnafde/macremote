@@ -3,12 +3,12 @@ Publish the new Android app "macremote: Remote for Mac" to Google Play and send 
 FIRST read, in full, and follow: /Users/tejas/Desktop/projects/tejas-skills/skills/app-store-publish/SKILL.md and its references before-the-console.md, google-play.md, play-signing-and-release.md, computer-use.md, handoff.md. Live UI wording beats the references.
 
 ## Browser and account
-- Use the Chromium window that is already open on Google Play Console (URL contains /console/u/1/developers/<developer-id>/). That is the "shared" organization account, id <developer-id>. If no such window is open, open the GCP profile with: open -na /Applications/Chromium.app --args --user-data-dir=$HOME/.gcp-chromium-profile and go to https://play.google.com/console/u/1/developers/<developer-id>/app-list
+- Use the Chromium window that is already open on Google Play Console (URL contains /console/u/1/developers/<developer-id>/). That is the shared organization account, id <developer-id>. If no such window is open, open the GCP profile with: open -na /Applications/Chromium.app --args --user-data-dir=$HOME/.gcp-chromium-profile and go to https://play.google.com/console/u/1/developers/<developer-id>/app-list
 - Other Chromium tabs are open and belong to other work: an App Store Connect tab (scout, app 6819138888) and possibly a Play Console "Users and permissions" tab. Do NOT switch to, close, reload or touch them. Work only in a Play Console tab for this task; if there is none, open ONE new tab for Play Console. Do not open more than that.
 - If Codex reports cgWindowNotFound, the Chromium window is minimized or on another Space: find and raise it yourself.
 - The user is away. Any sign-in prompt, 2-step code, password or passkey request is a STOP: record it in the report and end. Do not guess.
 - A previous run of this task stopped before saving anything (another agent was using the screen; that is over). Read /Users/Shared/macremote-play/console-report.md first, then start with the duplicate check for macremote / app.tn07.macremote across ALL apps in the list (page through it). Append to that report.
-- The account holds other apps (shared's and ours). Do not open, change, or touch any other app, any account-level setting, users and permissions, payments, or API access.
+- The account holds other apps (other owners' and ours). Do not open, change, or touch any other app, any account-level setting, users and permissions, payments, or API access.
 - Upload files only from /Users/Shared (Chromium cannot open ~/Desktop files). In the file picker use Cmd+Shift+G, paste the full path, Enter.
 
 ## Authorisation (action-time confirmation, from the account Admin, given in writing on 2026-11-07)
